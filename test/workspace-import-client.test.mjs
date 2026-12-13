@@ -43,6 +43,8 @@ test("scan uses the aggregate endpoint and surfaces server failures", async () =
   };
   const result = await scanCodexWorkspace("/workspace/relay", fetchOk);
   assert.equal(result.summary.ready, 1);
+  assert.equal(new URL(requests[0].path, "https://harness.example/tools/harness/").pathname,
+    "/tools/harness/api/relay/codex/import");
   assert.deepEqual(JSON.parse(requests[0].init.body), { action: "scan", cwd: "/workspace/relay" });
 
   await assert.rejects(
@@ -73,7 +75,9 @@ test("import sends selected Thread IDs, forwards progress, and requires one comp
   const complete = await importCodexWorkspace("/workspace/relay", {
     threadIds: ["thread-2"],
     onProgress: update => updates.push(update),
-  }, async (_path, init) => {
+  }, async (path, init) => {
+    assert.equal(new URL(path, "https://harness.example/tools/harness/").pathname,
+      "/tools/harness/api/relay/codex/import");
     importBody = JSON.parse(init.body);
     return new Response(
       stream([

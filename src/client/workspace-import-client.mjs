@@ -1,5 +1,7 @@
 import { CODEX_IMPORT_PATH } from "../../codex-import-contract.mjs";
 
+const CODEX_IMPORT_ROUTE = CODEX_IMPORT_PATH.slice(1);
+
 export function resolveImportWorkspace(workspaces, sessions) {
   const current = sessions?.current;
   if (current !== undefined) {
@@ -11,14 +13,14 @@ export function resolveImportWorkspace(workspaces, sessions) {
 }
 
 export async function scanCodexWorkspace(cwd, fetchImpl = fetch) {
-  const response = await fetchImpl(CODEX_IMPORT_PATH, requestInit("scan", cwd));
+  const response = await fetchImpl(CODEX_IMPORT_ROUTE, requestInit("scan", cwd));
   const body = await readJsonResponse(response);
   if (!response.ok) throw new Error(body?.message ?? `Codex import scan failed with HTTP ${response.status}`);
   return body;
 }
 
 export async function importCodexWorkspace(cwd, { threadIds, onProgress } = {}, fetchImpl = fetch) {
-  const response = await fetchImpl(CODEX_IMPORT_PATH, requestInit("import", cwd, threadIds));
+  const response = await fetchImpl(CODEX_IMPORT_ROUTE, requestInit("import", cwd, threadIds));
   if (!response.ok) {
     const body = await readJsonResponse(response);
     throw new Error(body?.message ?? `Codex import failed with HTTP ${response.status}`);

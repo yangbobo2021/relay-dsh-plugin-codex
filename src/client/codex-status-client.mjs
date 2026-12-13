@@ -2,7 +2,7 @@ export const CODEX_STATUS_PATH = "/api/relay/codex/status";
 
 export async function fetchCodexStatus(sessionId, fetchImpl = fetch) {
   const query = sessionId ? `?sessionId=${encodeURIComponent(sessionId)}` : "";
-  const response = await fetchImpl(`${CODEX_STATUS_PATH}${query}`, {
+  const response = await fetchImpl(`${CODEX_STATUS_PATH.slice(1)}${query}`, {
     method: "GET",
     headers: { accept: "application/json" },
   });
