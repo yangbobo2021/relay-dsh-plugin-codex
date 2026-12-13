@@ -117,7 +117,8 @@ test("open sync client posts only the Session ID and validates the response", as
     }), { status: 200, headers: { "content-type": "application/json" } });
   });
   assert.equal(result.projectedMessages, 2);
-  assert.equal(requests[0].path, CODEX_SYNC_PATH);
+  assert.equal(new URL(requests[0].path, "https://harness.example/tools/harness/").pathname,
+    `/tools/harness${CODEX_SYNC_PATH}`);
   assert.deepEqual(JSON.parse(requests[0].init.body), { sessionId: "session-1" });
 
   await assert.rejects(syncOpenedCodexSession("session-1", async () => new Response(

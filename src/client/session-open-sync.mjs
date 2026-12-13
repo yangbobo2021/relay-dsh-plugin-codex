@@ -50,7 +50,7 @@ export function observeSessionOpen(
 }
 
 export async function syncOpenedCodexSession(sessionId, fetchImpl = fetch) {
-  const response = await fetchImpl(CODEX_SYNC_PATH, {
+  const response = await fetchImpl(CODEX_SYNC_PATH.slice(1), {
     method: "POST",
     headers: { "content-type": "application/json" },
     body: JSON.stringify({ sessionId }),

@@ -26,7 +26,10 @@ test("client status reads global or session-scoped Codex state", async () => {
   };
 
   const status = await fetchCodexStatus("child session", fetchImpl);
-  assert.equal(calls[0].url, "/api/relay/codex/status?sessionId=child%20session");
+  const path = "/api/relay/codex/status?sessionId=child%20session";
+  assert.equal(new URL(calls[0].url, "https://harness.example/").href, `https://harness.example${path}`);
+  assert.equal(new URL(calls[0].url, "https://harness.example/tools/harness/#sessions").href,
+    `https://harness.example/tools/harness${path}`);
   assert.equal(calls[0].options.method, "GET");
   assert.equal(statusLocaleKey(status), "statusRebindRequired");
   assert.equal(statusLocaleKey(null), "statusLoading");
